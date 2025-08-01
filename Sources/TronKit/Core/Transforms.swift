@@ -2,6 +2,7 @@ import BigInt
 import Foundation
 import ObjectMapper
 
+// HexIntTransform 用于将十六进制字符串转换为 Int 类型
 struct HexIntTransform: TransformType {
     func transformFromJSON(_ value: Any?) -> Int? {
         guard let hexString = value as? String else {
@@ -16,6 +17,7 @@ struct HexIntTransform: TransformType {
     }
 }
 
+// HexStringTransform 用于直接转换字符串
 struct HexStringTransform: TransformType {
     func transformFromJSON(_ value: Any?) -> String? {
         value as? String
@@ -26,6 +28,7 @@ struct HexStringTransform: TransformType {
     }
 }
 
+// HexDataArrayTransform 用于将十六进制字符串数组转换为 Data 数组
 struct HexDataArrayTransform: TransformType {
     func transformFromJSON(_ value: Any?) -> [Data]? {
         guard let hexStrings = value as? [String] else {
@@ -40,6 +43,7 @@ struct HexDataArrayTransform: TransformType {
     }
 }
 
+// HexDataTransform 用于将十六进制字符串转换为 Data 类型
 struct HexDataTransform: TransformType {
     func transformFromJSON(_ value: Any?) -> Data? {
         guard let hexString = value as? String else {
@@ -54,6 +58,7 @@ struct HexDataTransform: TransformType {
     }
 }
 
+// HexAddressTransform 用于将十六进制字符串转换为 Address 类型
 struct HexAddressTransform: TransformType {
     func transformFromJSON(_ value: Any?) -> Address? {
         guard let hexString = value as? String, let hexData = hexString.hs.hexData else {
@@ -68,6 +73,7 @@ struct HexAddressTransform: TransformType {
     }
 }
 
+// StringAddressTransform 用于将 base58 字符串转换为 Address 类型
 struct StringAddressTransform: TransformType {
     func transformFromJSON(_ value: Any?) -> Address? {
         guard let base58String = value as? String else {
@@ -82,6 +88,7 @@ struct StringAddressTransform: TransformType {
     }
 }
 
+// HexBigUIntTransform 用于将十六进制字符串转换为大整数 BigUInt 类型
 struct HexBigUIntTransform: TransformType {
     func transformFromJSON(_ value: Any?) -> BigUInt? {
         guard let hexString = value as? String else {
@@ -96,6 +103,7 @@ struct HexBigUIntTransform: TransformType {
     }
 }
 
+// StringIntTransform 用于将字符串转换为 Int 类型
 struct StringIntTransform: TransformType {
     func transformFromJSON(_ value: Any?) -> Int? {
         guard let string = value as? String else {
@@ -110,6 +118,7 @@ struct StringIntTransform: TransformType {
     }
 }
 
+// StringBigUIntTransform 用于将字符串转换为大整数 BigUInt 类型
 struct StringBigUIntTransform: TransformType {
     func transformFromJSON(_ value: Any?) -> BigUInt? {
         guard let string = value as? String else {
